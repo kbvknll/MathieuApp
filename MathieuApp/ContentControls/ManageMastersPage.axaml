@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuApp.Data"
+             x:Class="MathieuApp.ManageMastersPage"
+             x:DataType="data:Master">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+			<Button x:Name="AddButton" Content="➕ Добавить мастера" Width="150" Margin="0,0,10,0" Click="AddButton_Click"/>
+			<Button x:Name="RefreshButton" Content="🔄 Обновить" Width="100" Click="RefreshButton_Click"/>
+		</StackPanel>
+
+		<ListBox x:Name="MastersList" Grid.Row="1" Margin="10">
+			<ListBox.ItemTemplate>
+				<DataTemplate DataType="data:Master">
+					<Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Background="White" Margin="0,0,0,10" Padding="10">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<StackPanel Grid.Column="0">
+								<TextBlock Text="{Binding User.FullName}" FontSize="16" FontWeight="Bold"/>
+								<TextBlock Text="{Binding User.Email}" FontSize="12" Foreground="Gray"/>
+								<TextBlock Text="{Binding Qualification.Title, StringFormat='Квалификация: {0}'}" FontSize="12"/>
+								<TextBlock Text="{Binding HireDate, StringFormat='Дата найма: {0:dd.MM.yyyy}'}" FontSize="11" Foreground="Gray"/>
+							</StackPanel>
+
+							<StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+								<Button Content="⭐ Повысить" Width="100" Margin="0,0,5,0" Click="UpgradeButton_Click" Tag="{Binding}"/>
+							</StackPanel>
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+	</Grid>
+</UserControl>

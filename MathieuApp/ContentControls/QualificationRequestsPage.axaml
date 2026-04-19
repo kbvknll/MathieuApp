@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuApp.Data"
+             x:Class="MathieuApp.QualificationRequestsPage"
+             x:DataType="data:QualificationRequest">
+
+	<ListBox x:Name="RequestsList">
+		<ListBox.ItemTemplate>
+			<DataTemplate DataType="data:QualificationRequest">
+				<Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Background="White" Margin="0,0,0,10" Padding="10">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*"/>
+							<ColumnDefinition Width="Auto"/>
+						</Grid.ColumnDefinitions>
+
+						<StackPanel Grid.Column="0">
+							<TextBlock Text="{Binding Master.User.FullName}" FontSize="16" FontWeight="Bold"/>
+							<TextBlock Text="{Binding RequestedQualification.Title, StringFormat='Запрашиваемый уровень: {0}'}" FontSize="12" Margin="0,5,0,0"/>
+							<TextBlock Text="{Binding CreatedAt}" FontSize="11" Foreground="Gray"/>
+							<TextBlock Text="{Binding Status}" FontSize="11" Foreground="Gray"/>
+						</StackPanel>
+
+						<StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+							<Button Content="Одобрить" Width="95" HorizontalContentAlignment="Center" Margin="0,0,5,0" Click="ApproveButton_Click" Tag="{Binding}"/>
+							<Button Content="Отклонить" Width="95" HorizontalContentAlignment="Center" Margin="0,0,5,0" Click="RejectButton_Click" Tag="{Binding}"/>
+						</StackPanel>
+					</Grid>
+				</Border>
+			</DataTemplate>
+		</ListBox.ItemTemplate>
+	</ListBox>
+</UserControl>

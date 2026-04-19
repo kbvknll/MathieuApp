@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Assets\KL1.jpg" />
+    <None Remove="Assets\KL2.jpg" />
+    <None Remove="Assets\KL3.jpg" />
+    <None Remove="Assets\KL4.jpg" />
+    <None Remove="Assets\KL5.jpg" />
+    <None Remove="Assets\KL6.jpg" />
+    <None Remove="Assets\KL7.jpg" />
+    <None Remove="Assets\Logo.png" />
+    <None Remove="Assets\Pr1.jpg" />
+    <None Remove="Assets\Pr10.jpg" />
+    <None Remove="Assets\Pr11.jpg" />
+    <None Remove="Assets\Pr12.jpg" />
+    <None Remove="Assets\Pr2.jpg" />
+    <None Remove="Assets\Pr3.jpg" />
+    <None Remove="Assets\Pr4.jpg" />
+    <None Remove="Assets\Pr5.jpg" />
+    <None Remove="Assets\Pr6.jpg" />
+    <None Remove="Assets\Pr7.jpg" />
+    <None Remove="Assets\Pr8.jpg" />
+    <None Remove="Assets\Pr9.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="Assets\KL1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Data\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.6" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.6" />
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.6">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\KL2.jpg" />
+    <AvaloniaResource Include="Assets\KL3.jpg" />
+    <AvaloniaResource Include="Assets\KL4.jpg" />
+    <AvaloniaResource Include="Assets\KL5.jpg" />
+    <AvaloniaResource Include="Assets\KL6.jpg" />
+    <AvaloniaResource Include="Assets\KL7.jpg" />
+    <AvaloniaResource Include="Assets\Logo.png" />
+    <AvaloniaResource Include="Assets\Pr1.jpg" />
+    <AvaloniaResource Include="Assets\Pr10.jpg" />
+    <AvaloniaResource Include="Assets\Pr11.jpg" />
+    <AvaloniaResource Include="Assets\Pr12.jpg" />
+    <AvaloniaResource Include="Assets\Pr2.jpg" />
+    <AvaloniaResource Include="Assets\Pr3.jpg" />
+    <AvaloniaResource Include="Assets\Pr4.jpg" />
+    <AvaloniaResource Include="Assets\Pr5.jpg" />
+    <AvaloniaResource Include="Assets\Pr6.jpg" />
+    <AvaloniaResource Include="Assets\Pr7.jpg" />
+    <AvaloniaResource Include="Assets\Pr8.jpg" />
+    <AvaloniaResource Include="Assets\Pr9.jpg" />
+  </ItemGroup>
+</Project>

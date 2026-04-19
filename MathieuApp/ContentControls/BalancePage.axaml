@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MathieuApp"
+             xmlns:data="clr-namespace:MathieuApp.Data"
+             x:Class="MathieuApp.BalancePage"
+             x:DataType="data:BalanceTransaction">
+
+	<UserControl.Resources>
+		<local:AmountToColorConverter x:Key="AmountToColorConverter"/>
+	</UserControl.Resources>
+
+	<StackPanel Margin="20">
+		<Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Background="White" Padding="20" Margin="0,0,0,20">
+			<StackPanel HorizontalAlignment="Center">
+				<TextBlock Text="Ваш баланс" FontSize="16" HorizontalAlignment="Center"/>
+				<TextBlock x:Name="BalanceText" FontSize="32" FontWeight="Bold" Foreground="#8B4513" HorizontalAlignment="Center"/>
+				<Button x:Name="DepositButton" Content="Пополнить баланс" Width="150" Margin="0,15,0,0" Click="DepositButton_Click"/>
+			</StackPanel>
+		</Border>
+
+		<TextBlock Text="История операций" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+		<ListBox x:Name="TransactionsList" Height="250">
+			<ListBox.ItemTemplate>
+				<DataTemplate DataType="data:BalanceTransaction">
+					<Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="10">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+							<TextBlock Grid.Column="0" Text="{Binding Description}" FontSize="12"/>
+							<TextBlock Grid.Column="1" FontSize="12">
+								<TextBlock.Text>
+									<MultiBinding StringFormat="{}{0:F2} руб.">
+										<Binding Path="Amount"/>
+									</MultiBinding>
+								</TextBlock.Text>
+								<TextBlock.Foreground>
+									<Binding Path="Amount" Converter="{StaticResource AmountToColorConverter}"/>
+								</TextBlock.Foreground>
+							</TextBlock>
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+	</StackPanel>
+</UserControl>

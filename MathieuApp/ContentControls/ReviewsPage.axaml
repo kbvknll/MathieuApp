@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuApp.Data"
+             x:Class="MathieuApp.ReviewsPage"
+             x:DataType="data:Review">
+
+	<ListBox x:Name="ReviewsList">
+		<ListBox.ItemTemplate>
+			<DataTemplate DataType="data:Review">
+				<Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Background="White" Margin="0,0,0,10" Padding="10">
+					<StackPanel>
+						<TextBlock Text="{Binding Comment}" FontSize="12" TextWrapping="Wrap"/>
+						<TextBlock Text="{Binding Rating, StringFormat='Оценка: {0}/5'}" FontSize="11" Margin="0,5,0,0"/>
+						<TextBlock Text="{Binding CreatedAt}" FontSize="10" Foreground="Gray"/>
+					</StackPanel>
+				</Border>
+			</DataTemplate>
+		</ListBox.ItemTemplate>
+	</ListBox>
+</UserControl>

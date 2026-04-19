@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MathieuApp.MainContentControl">
+
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+
+		<StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+			<Button x:Name="MinimizeButton" Content="Свернуть" Width="90" HorizontalContentAlignment="Center" Margin="2"/>
+			<Button x:Name="CloseButton" Content="Закрыть" Width="90" HorizontalContentAlignment="Center" Margin="2"/>
+		</StackPanel>
+
+		<Grid Grid.Row="1">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="250"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+
+			<StackPanel Grid.Column="0">
+				<TextBlock Text="Матье" FontSize="20" Margin="10"/>
+
+				<Image Source="/Assets/Logo.png" Width="100" Height="100" Margin="10"/>
+
+				<Button x:Name="ServicesButton" Content="Услуги" Margin="15,20,15,5"/>
+				<Button x:Name="MyAppointmentsButton" Content="Мои записи" Margin="15,5"/>
+				<Button x:Name="BalanceButton" Content="Баланс" Margin="15,5"/>
+				<Button x:Name="ReviewsButton" Content="Отзывы" Margin="15,5"/>
+
+				<TextBlock x:Name="MasterSection" Text="Мастер" FontWeight="Bold" Margin="15,15,0,5" IsVisible="False"/>
+				<Button x:Name="MyClientsButton" Content="Мои клиенты" Margin="15,5" IsVisible="False"/>
+				<Button x:Name="MyMasterAppointmentsButton" Content="Мои записи" Margin="15,5" IsVisible="False"/>
+				<Button x:Name="QualificationRequestButton" Content="Заявка на повышение" Margin="15,5" IsVisible="False"/>
+
+				<TextBlock x:Name="AdminSection" Text="Управление" FontWeight="Bold" Margin="15,15,0,5" IsVisible="False"/>
+				<Button x:Name="ManageServicesButton" Content="Управление услугами" Margin="15,5" IsVisible="False"/>
+				<Button x:Name="ManageMastersButton" Content="Управление мастерами" Margin="15,5" IsVisible="False"/>
+				<Button x:Name="ManageUsersButton" Content="Управление пользователями" Margin="15,5" IsVisible="False"/>
+				<Button x:Name="QualificationRequestsButton" Content="Заявки на повышение" Margin="15,5" IsVisible="False"/>
+
+				<Button x:Name="LogoutButton" Content="Выход" Margin="15,30,15,15" VerticalAlignment="Bottom"/>
+			</StackPanel>
+
+			<Border Grid.Column="1" Margin="10">
+				<ContentControl x:Name="ContentControl"/>
+			</Border>
+		</Grid>
+	</Grid>
+</UserControl>

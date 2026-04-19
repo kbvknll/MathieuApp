@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:data="clr-namespace:MathieuApp.Data"
+             x:Class="MathieuApp.ManageServicesPage"
+             x:DataType="data:Service">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- Кнопка добавления -->
+		<StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+			<Button x:Name="AddButton" Content="➕ Добавить услугу" Width="150" Margin="0,0,10,0" Click="AddButton_Click"/>
+			<Button x:Name="RefreshButton" Content="🔄 Обновить" Width="100" Click="RefreshButton_Click"/>
+		</StackPanel>
+
+		<!-- Список услуг -->
+		<ListBox x:Name="ServicesList" Grid.Row="1" Margin="10">
+			<ListBox.ItemTemplate>
+				<DataTemplate DataType="data:Service">
+					<Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Background="White" Margin="0,0,0,10" Padding="10">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<StackPanel Grid.Column="0">
+								<TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+								<TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap" Margin="0,5,0,0"/>
+								<TextBlock Text="{Binding Price, StringFormat='Цена: {0:F2} руб.'}" FontSize="12"/>
+								<TextBlock Text="{Binding DurationMinutes, StringFormat='Длительность: {0} мин'}" FontSize="11" Foreground="Gray"/>
+								<TextBlock Text="{Binding LastModified, StringFormat='Изменено: {0:dd.MM.yyyy HH:mm}'}" FontSize="10" Foreground="Gray"/>
+							</StackPanel>
+
+							<StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+								<Button Content="✏️ Редактировать" Width="100" Margin="0,0,5,0" Click="EditButton_Click" Tag="{Binding}"/>
+								<Button Content="🗑️ Удалить" Width="80" Margin="0,0,5,0" Click="DeleteButton_Click" Tag="{Binding}"/>
+								<Button Content="👨‍🔧 Мастера" Width="100" Click="MastersButton_Click" Tag="{Binding}"/>
+							</StackPanel>
+						</Grid>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+	</Grid>
+</UserControl>
